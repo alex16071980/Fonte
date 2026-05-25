@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Registro</title>
+    <style>
+        /* Estilização Geral */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .app-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        /* Relógio */
+        #relogio {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a73e8;
+            margin-bottom: 20px;
+            background: #e8f0fe;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        /* Campos de Seleção e Input */
+        .campo-grupo {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        /* Layout das 4 janelas de materiais */
+        .linha-material {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .select-material {
+            flex: 3;
+        }
+
+        .input-digitos {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Botões */
+        .botoes-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-compartilhar {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-limpar {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Relógio Digital -->
+    <div id="relogio">00:00:00</div>
+
+    <!-- Seleção de Nome -->
+    <div class="campo-grupo">
+        <label>Responsável:</label>
+        <select id="nomeResponsavel">
+            <option value="">Selecione um nome</option>
+            <option value="Marlon">Marlon</option>
+            <option value="Flavianyl">Flavianyl</option>
+        </select>
+    </div>
+
+    <hr>
+    <label>Materiais e Quantidades:</label>
+
+    <!-- 4 Janelas de Materiais com Opções -->
+    <div id="lista-materiais">
+        <!-- Linha 1 -->
+        <div class="linha-material">
+            <select class="select-material">
+                <option value="">Material...</option>
+                <option value="Maderite grande">Maderite grande</option>
+                <option value="Maderite pequeno">Maderite pequeno</option>
+                <option value="Chapatex">Chapatex</option>
+                <option value="Retalho">Retalho</option>
+            </select>
+            <input type="text" class="input-digitos" maxlength="2" placeholder="00" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+        </div>
+        <!-- Linha 2 -->
+        <div class="linha-material">
+            <select class="select-material">
+                <option value="">Material...</option>
+                <option value="Maderite grande">Maderite grande</option>
+                <option value="Maderite pequeno">Maderite pequeno</option>
+                <option value="Chapatex">Chapatex</option>
+                <option value="Retalho">Retalho</option>
+            </select>
+            <input type="text" class="input-digitos" maxlength="2" placeholder="00" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+        </div>
+        <!-- Linha 3 -->
+        <div class="linha-material">
+            <select class="select-material">
+                <option value="">Material...</option>
+                <option value="Maderite grande">Maderite grande</option>
+                <option value="Maderite pequeno">Maderite pequeno</option>
+                <option value="Chapatex">Chapatex</option>
+                <option value="Retalho">Retalho</option>
+            </select>
+            <input type="text" class="input-digitos" maxlength="2" placeholder="00" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+        </div>
+        <!-- Linha 4 -->
+        <div class="linha-material">
+            <select class="select-material">
+                <option value="">Material...</option>
+                <option value="Maderite grande">Maderite grande</option>
+                <option value="Maderite pequeno">Maderite pequeno</option>
+                <option value="Chapatex">Chapatex</option>
+                <option value="Retalho">Retalho</option>
+            </select>
+            <input type="text" class="input-digitos" maxlength="2" placeholder="00" oninput="this.value=this.value.replace(/[^0-9]/g,'');">
+        </div>
+    </div>
+
+    <!-- Opções -->
+    <div class="botoes-container">
+        <button class="btn-compartilhar" onclick="compartilhar()">Compartilhar</button>
+        <button class="btn-limpar" onclick="limpar()">Limpar Dados</button>
+    </div>
+</div>
+
+<script>
+    // Função do Relógio Digital
+    function atualizarRelogio() {
+        const agora = new Date();
+        const horas = String(agora.getHours()).padStart(2, '0');
+        const minutos = String(agora.getMinutes()).padStart(2, '0');
+        const segundos = String(agora.getSeconds()).padStart(2, '0');
+        document.getElementById('relogio').textContent = `${horas}:${minutos}:${segundos}`;
+    }
+    setInterval(atualizarRelogio, 1000);
+    atualizarRelogio();
+
+    // Função Limpar Dados
+    function limpar() {
+        document.getElementById('nomeResponsavel').value = "";
+        const selects = document.querySelectorAll('.select-material');
+        const inputs = document.querySelectorAll('.input-digitos');
+        selects.forEach(s => s.value = "");
+        inputs.forEach(i => i.value = "");
+    }
+
+    // Função Compartilhar
+    function compartilhar() {
+        const nome = document.getElementById('nomeResponsavel').value || "Não informado";
+        const horaAtual = document.getElementById('relogio').textContent;
+        let mensagem = `📋 *Relatório de Materiais*\n👤 Responsável: ${nome}\n⏰ Hora: ${horaAtual}\n\n`;
+
+        const selects = document.querySelectorAll('.select-material');
+        const inputs = document.querySelectorAll('.input-digitos');
+
+        let temDados = false;
+        selects.forEach((select, index) => {
+            const material = select.value;
+            const qtd = inputs[index].value;
+            if (material && qtd) {
+                mensagem += `🔹 ${material}: ${qtd}\n`;
+                temDados = true;
+            }
+        });
+
+        if (!temDados && nome === "Não informado") {
+            alert("Preencha ao menos um nome ou material antes de compartilhar.");
+            return;
+        }
+
+        if (navigator.share) {
+            navigator.share({
+                title: 'Dados do Aplicativo',
+                text: mensagem
+            }).catch(console.error);
+        } else {
+            alert("A função de compartilhar não é suportada neste navegador. Copie o texto:\n\n" + mensagem);
+        }
+    }
+</script>
+
+</body>
+</html>
